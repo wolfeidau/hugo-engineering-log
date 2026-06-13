@@ -1,0 +1,32 @@
+{{ define "main" }}
+<section class="journal" aria-label="Journal">
+  <div class="eyebrow journal-eyebrow">
+    <span class="eyebrow-accent">journal</span> &nbsp;·&nbsp; recent entries
+  </div>
+  {{- $section := site.Params.postsSection | default "posts" }}
+  {{- $posts := where site.RegularPages "Section" $section }}
+  {{- $posts = $posts.ByDate.Reverse }}
+  {{- $total := len $posts }}
+  {{- $pageSize := 10 }}
+  {{- $paginator := .Paginate $posts $pageSize }}
+  <ol class="journal-list">
+    {{- range $i, $p := $paginator.Pages }}
+    {{- $offset := mul (sub $paginator.PageNumber 1) $pageSize }}
+    {{- $n := sub $total (add $offset $i) }}
+    {{- partial "post-list-item.html" (dict "index" $i "total" $total "post" $p "number" $n) }}
+    {{- end }}
+  </ol>
+
+  {{- if or $paginator.HasPrev $paginator.HasNext }}
+  <nav class="pager mono">
+    <span class="pager-side">
+      {{- with $paginator.Prev }}<a class="blog-link" href="{{ .URL }}">← newer entries</a>{{ end -}}
+    </span>
+    <span class="pager-state">page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
+    <span class="pager-side pager-side-right">
+      {{- with $paginator.Next }}<a class="blog-link" href="{{ .URL }}">older entries →</a>{{ end -}}
+    </span>
+  </nav>
+  {{- end }}
+</section>
+{{ end }}

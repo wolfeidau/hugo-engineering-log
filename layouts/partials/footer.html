@@ -1,0 +1,19 @@
+<footer class="page-footer mono">
+  <span>© {{ now.Year }} {{ site.Params.author | default site.Title }}
+    {{- $license := site.Params.license | default site.Params.licence -}}
+    {{- with $license }} · {{ . }}{{ end }}</span>
+  {{- with site.Copyright }}
+  <span>{{ . | safeHTML }}</span>
+  {{- end }}
+  <span>
+    {{- with .OutputFormats.Get "RSS" -}}
+    <a class="blog-link rss-link" href="{{ "index.xml" | relURL }}">rss</a> ·
+    {{- end -}}
+    built with <a class="blog-link" href="https://gohugo.io/">Hugo</a> ·
+    {{- with site.Params.sourceURL }}
+    <a class="blog-link" href="{{ . }}">source</a>
+    {{- else }}
+    <span>source</span>
+    {{- end }}
+  </span>
+</footer>

@@ -1,0 +1,7 @@
+{{- $u := .Destination -}}
+{{- $external := or (strings.HasPrefix $u "http") (strings.HasPrefix $u "//") -}}
+<a class="blog-link" href="{{ $u | safeURL }}"
+  {{- with .Title }} title="{{ . }}"{{ end -}}
+  {{- if $external }} rel="noopener noreferrer"{{ end -}}>
+  {{- .Text | safeHTML -}}
+</a>

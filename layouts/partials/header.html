@@ -1,0 +1,48 @@
+{{- $home := site.Params.shellHome | default (site.Title | urlize) -}}
+{{- $path := "index.md" -}}
+{{- with .File }}{{ $path = .Path }}{{ end -}}
+{{- if .IsHome }}{{ $path = "index.md" }}{{ end -}}
+<header class="masthead{{ if .IsHome }} masthead-home{{ end }}">
+  <div class="masthead-brand">
+    <div class="mono prompt-line">
+      <span class="prompt-dollar">$</span>
+      <span class="prompt-cmd">cat</span>
+      <span class="prompt-path">~/{{ $home }}/{{ $path }}</span>
+    </div>
+    {{- if .IsHome }}
+    <h1 class="brand-name serif"><a href="{{ "" | relURL }}">{{ site.Title }}</a></h1>
+    <div class="brand-tag sans">
+      {{- with site.Params.role }}{{ . }}{{ end -}}
+      {{- with site.Params.focus }} · {{ . }}{{ end -}}
+      {{- with site.Params.location }} · {{ . }}{{ end -}}
+    </div>
+    {{- else if and (eq .Kind "page") (eq .Section (site.Params.postsSection | default "posts")) }}
+    {{- else }}
+    <h1 class="page-title serif">{{ .Title }}</h1>
+    {{- end }}
+  </div>
+  <div class="masthead-right">
+    <nav class="nav mono">
+      {{- if not .IsHome }}
+      <a class="blog-link nav-home" href="{{ "" | relURL }}">← home</a>
+      {{- end }}
+      {{- range site.Params.nav }}
+      <a class="blog-link" href="{{ .url | relURL }}">{{ .name }}</a>
+      {{- end }}
+      {{- with .OutputFormats.Get "RSS" }}
+      <a class="blog-link rss-link" href="{{ "index.xml" | relURL }}">rss</a>
+      {{- end }}
+      <button type="button" class="ghost-btn nav-theme-toggle" id="theme-toggle" title="Toggle theme (t)" aria-label="Toggle theme">
+        <svg data-theme-icon="light" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+          <path d="M8 12a4 4 0 1 0 8 0a4 4 0 1 0 -8 0"></path>
+          <path d="M3 12h1m8 -9v1m8 8h1m-9 8v1m-6.4 -15.4l.7 .7m12.1 -.7l-.7 .7m0 11.4l.7 .7m-12.1 -.7l-.7 .7"></path>
+        </svg>
+        <svg data-theme-icon="dark" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+          <path stroke="none" d="M0 0h24v24H0z" fill="none"></path>
+          <path d="M12 3c.132 0 .263 0 .393 0a7.5 7.5 0 0 0 7.92 12.446a9 9 0 1 1 -8.313 -12.454l0 .008"></path>
+        </svg>
+      </button>
+    </nav>
+  </div>
+</header>

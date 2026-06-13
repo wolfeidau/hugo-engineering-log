@@ -1,0 +1,63 @@
+{{ define "main" }}
+<div class="reading-progress" aria-hidden="true"><div class="reading-progress-bar" id="reading-progress-bar"></div></div>
+
+<article class="post">
+  <header class="post-head">
+    <div class="post-meta mono">
+      <span class="post-date">{{ .Date.Format "2006-01-02" }}</span>
+      <span>{{ .ReadingTime }} min · {{ .WordCount }} words</span>
+    </div>
+    <h1 class="post-title serif">{{ .Title }}</h1>
+    {{- with .Description }}
+    <p class="post-deck serif">{{ . }}</p>
+    {{- end }}
+    {{- partial "tags.html" . }}
+  </header>
+
+  <hr class="post-rule">
+
+  <div class="post-body serif">
+    {{ .Content }}
+  </div>
+
+  {{- $prev := .PrevInSection }}
+  {{- $next := .NextInSection }}
+  {{- if or $prev $next }}
+  <nav class="post-nav mono" aria-label="More entries">
+    <div class="post-nav-cell">
+      {{- with $prev }}
+      <a class="blog-link" href="{{ .RelPermalink }}">
+        <span class="post-nav-label">← previous entry</span>
+        <span class="post-nav-title serif">{{ .Title }}</span>
+      </a>
+      {{- end }}
+    </div>
+    <div class="post-nav-cell post-nav-right">
+      {{- with $next }}
+      <a class="blog-link" href="{{ .RelPermalink }}">
+        <span class="post-nav-label">next entry →</span>
+        <span class="post-nav-title serif">{{ .Title }}</span>
+      </a>
+      {{- end }}
+    </div>
+  </nav>
+  {{- end }}
+</article>
+
+<script>
+(function () {
+  var bar = document.getElementById('reading-progress-bar');
+  if (!bar) return;
+  var update = function () {
+    var h = document.documentElement;
+    var b = document.body;
+    var max = (h.scrollHeight || b.scrollHeight) - h.clientHeight;
+    var pct = max > 0 ? Math.min(100, Math.max(0, (h.scrollTop || b.scrollTop) / max * 100)) : 0;
+    bar.style.width = pct + '%';
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
+</script>
+{{ end }}

@@ -1,0 +1,38 @@
+{{ define "main" }}
+<section class="journal" aria-label="{{ .Title }}">
+  {{- with .Content }}
+  <div class="page-prose serif">{{ . }}</div>
+  {{- end }}
+  {{- $pages := .RegularPages }}
+  {{- if or (eq .Kind "term") (eq .Kind "taxonomy") }}
+    {{- $pages = .Pages }}
+  {{- end }}
+  {{- $pages = $pages.ByDate.Reverse }}
+  {{- $total := len $pages }}
+  {{- $pageSize := 20 }}
+  {{- $paginator := .Paginate $pages $pageSize }}
+
+  <div class="eyebrow journal-eyebrow">
+    <span class="eyebrow-accent">{{ .Kind }}</span> &nbsp;·&nbsp; {{ $total }} entr{{ if eq $total 1 }}y{{ else }}ies{{ end }}
+  </div>
+  <ol class="journal-list">
+    {{- range $i, $p := $paginator.Pages }}
+    {{- $offset := mul (sub $paginator.PageNumber 1) $pageSize }}
+    {{- $n := sub $total (add $offset $i) }}
+    {{- partial "post-list-item.html" (dict "index" $i "total" $total "post" $p "number" $n) }}
+    {{- end }}
+  </ol>
+
+  {{- if or $paginator.HasPrev $paginator.HasNext }}
+  <nav class="pager mono">
+    <span class="pager-side">
+      {{- with $paginator.Prev }}<a class="blog-link" href="{{ .URL }}">← newer</a>{{ end -}}
+    </span>
+    <span class="pager-state">page {{ $paginator.PageNumber }} of {{ $paginator.TotalPages }}</span>
+    <span class="pager-side pager-side-right">
+      {{- with $paginator.Next }}<a class="blog-link" href="{{ .URL }}">older →</a>{{ end -}}
+    </span>
+  </nav>
+  {{- end }}
+</section>
+{{ end }}

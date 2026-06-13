@@ -1,0 +1,5 @@
+.DS_Store
+preview.html
+public/
+resources/
+.hugo_build.lock

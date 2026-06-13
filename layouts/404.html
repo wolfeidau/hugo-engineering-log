@@ -1,0 +1,14 @@
+{{ define "main" }}
+<section class="page-prose serif page-404">
+  <div class="mono prompt-line">
+    <span class="prompt-dollar">$</span>
+    <span class="prompt-cmd">cat</span>
+    <span class="prompt-path">{{ .RelPermalink }}</span>
+  </div>
+  <p class="mono err-line">cat: {{ .RelPermalink }}: No such file or directory</p>
+  <h1 class="serif">Not here.</h1>
+  <p>This page is either missing or got moved during a refactor.
+  Try the <a class="blog-link" href="{{ "" | relURL }}">home page</a>
+  or the <a class="blog-link" href="{{ "posts/" | relURL }}">posts archive</a>.</p>
+</section>
+{{ end }}

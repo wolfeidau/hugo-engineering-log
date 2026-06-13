@@ -1,0 +1,97 @@
+baseURL = "https://example.com/"
+locale  = "en-AU"
+title   = "Mark Wolfe's Blog"
+theme   = "hugo-engineering-log"
+
+# Useful for short URLs in post listings
+disablePathToLower = false
+enableEmoji        = true
+enableRobotsTXT    = true
+
+# Outputs — make sure RSS is generated on home, sections and tags
+[outputs]
+  home    = ["HTML", "RSS"]
+  section = ["HTML", "RSS"]
+  term    = ["HTML", "RSS"]
+
+# Pagination
+[pagination]
+  pagerSize = 10
+
+# Taxonomies
+[taxonomies]
+  tag      = "tags"
+  category = "categories"
+
+# Markdown
+[markup]
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.highlight]
+    style       = "github-dark"
+    lineNos     = false
+    codeFences  = true
+    guessSyntax = false
+    noClasses   = true
+
+# ── Site params ───────────────────────────────────────────────
+[params]
+  description = "Cloud, IoT and engineering practice. Long-form pieces on platform work, security, and how I work with AI coding agents."
+  author      = "Mark Wolfe"
+  handle      = "wolfeidau"
+  role        = "Principal Engineer"
+  focus       = "cloud · iot · platform"
+  location    = "Melbourne, Australia"
+  timezone    = "AEDT · UTC+11"
+  since       = "2008"
+  license     = "MIT"
+  sourceURL   = "https://github.com/wolfeidau/hugo-engineering-log"
+
+  # What the masthead's shell-prompt shows as the home directory.
+  # Defaults to a slug of site.Title; override for vanity.
+  shellHome = "wolfe.id.au"
+
+  # Top-right nav (rendered in order)
+  [[params.nav]]
+    name = "archive"
+    url  = "/posts/"
+  [[params.nav]]
+    name = "tags"
+    url  = "/tags/"
+  [[params.nav]]
+    name = "about"
+    url  = "/about/"
+  [[params.nav]]
+    name = "now"
+    url  = "/now/"
+  [[params.nav]]
+    name = "uses"
+    url  = "/uses/"
+
+  # Identity card on the About page sidebar
+  [[params.links]]
+    label = "github"
+    value = "github.com/wolfeidau"
+    href  = "https://github.com/wolfeidau"
+  [[params.links]]
+    label = "mastodon"
+    value = "@wolfeidau@awscommunity.social"
+    href  = "https://awscommunity.social/@wolfeidau"
+  [[params.links]]
+    label = "twitter"
+    value = "@wolfeidau"
+    href  = "https://twitter.com/wolfeidau"
+  [[params.links]]
+    label = "rss"
+    value = "/index.xml"
+    href  = "/index.xml"
+
+# Menu — Hugo's archive listing (auto-built from sections)
+[[menu.main]]
+  name   = "Archive"
+  url    = "/posts/"
+  weight = 10
+[[menu.main]]
+  name   = "Tags"
+  url    = "/tags/"
+  weight = 20

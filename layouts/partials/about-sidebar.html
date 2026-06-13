@@ -1,0 +1,19 @@
+<aside class="about-sidebar mono">
+  <div class="eyebrow">identity</div>
+  {{- with site.Params.author }}<div class="kv"><span class="kv-key">name</span><span class="kv-val">{{ . }}</span></div>{{ end }}
+  {{- with site.Params.handle }}<div class="kv"><span class="kv-key">handle</span><span class="kv-val kv-accent">@{{ . }}</span></div>{{ end }}
+  {{- with site.Params.role }}<div class="kv"><span class="kv-key">role</span><span class="kv-val">{{ . }}</span></div>{{ end }}
+  {{- with site.Params.focus }}<div class="kv"><span class="kv-key">focus</span><span class="kv-val">{{ . }}</span></div>{{ end }}
+  {{- with site.Params.location }}<div class="kv"><span class="kv-key">city</span><span class="kv-val">{{ . }}</span></div>{{ end }}
+  {{- with site.Params.timezone }}<div class="kv"><span class="kv-key">tz</span><span class="kv-val">{{ . }}</span></div>{{ end }}
+
+  {{- with site.Params.links }}
+  <div class="eyebrow eyebrow-sep">elsewhere</div>
+  {{- range . }}
+  <div class="kv">
+    <span class="kv-key">{{ .label }}</span>
+    <a class="blog-link kv-val kv-link" href="{{ .href }}">{{ .value }}</a>
+  </div>
+  {{- end }}
+  {{- end }}
+</aside>

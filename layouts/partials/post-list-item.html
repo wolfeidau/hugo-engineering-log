@@ -1,0 +1,24 @@
+{{- $i := .index -}}
+{{- $total := .total -}}
+{{- $p := .post -}}
+{{- $n := .number -}}
+<li class="journal-entry">
+  <div class="entry-date mono num">
+    <div class="entry-iso">{{ $p.Date.Format "2006-01-02" }}</div>
+    <div class="entry-read">{{ $p.ReadingTime }} min</div>
+  </div>
+  <div class="entry-body">
+    <a href="{{ $p.RelPermalink }}" class="entry-title serif">{{ $p.Title }}</a>
+    <p class="entry-excerpt">
+      {{- with $p.Description }}{{ . }}{{ else }}{{ $p.Summary | plainify | truncate 220 }}{{ end -}}
+    </p>
+    {{- with $p.Params.tags }}
+    <div class="entry-tags">
+      {{- range . }}
+      <a class="tag" href="{{ "tags/" | relURL }}{{ . | urlize }}/">{{ . }}</a>
+      {{- end }}
+    </div>
+    {{- end }}
+  </div>
+  <div class="entry-index mono num">#{{ printf "%03d" $n }}</div>
+</li>

@@ -1,0 +1,13 @@
+name = "Engineering Log"
+license = "MIT"
+licenselink = "https://github.com/wolfeidau/hugo-engineering-log/blob/main/LICENSE"
+description = "A shell-inspired engineering blog theme, dense dated journal index, book-like reading view, light/dark toggle, no JS framework."
+homepage = "https://github.com/wolfeidau/hugo-engineering-log"
+demosite = ""
+tags = ["blog", "minimal", "terminal", "dark", "responsive", "RSS"]
+features = ["light/dark mode", "tags", "RSS", "reading time", "system journal", "book-like reading", "no build step"]
+min_version = "0.128.0"
+
+[author]
+  name = "Mark Wolfe"
+  homepage = "https://www.wolfe.id.au"

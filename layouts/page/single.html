@@ -1,0 +1,14 @@
+{{ define "main" }}
+{{- $key := "" -}}
+{{- with .File }}{{ $key = .BaseFileName }}{{ end -}}
+<article class="standalone-page{{ with $key }} page-{{ . }}{{ end }}">
+  {{- if eq $key "about" }}
+  <div class="about-grid">
+    <div class="page-prose serif">{{ .Content }}</div>
+    {{- partial "about-sidebar.html" . }}
+  </div>
+  {{- else }}
+  <div class="page-prose serif">{{ .Content }}</div>
+  {{- end }}
+</article>
+{{ end }}
